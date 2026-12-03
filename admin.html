@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel admin · Dragur Florida</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0c0f0c);--card:light-dark(#fff,#161a16);--ink:light-dark(#111,#eef2ee);--mut:light-dark(#5b645b,#9aa59a);--line:light-dark(#dfe5dd,#283028);--g:#3cb43c;--gd:light-dark(#1f7a24,#5fd35f);--bad:#d23b3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
+header{background:#0f120f;color:#fff;padding:16px max(5vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:900;font-style:italic;font-size:22px}.logo small{color:var(--g);font-size:14px;font-style:normal;font-weight:800}
+header .who{margin-left:auto;font-size:14px;color:#b9c4b9;display:flex;gap:10px;align-items:center}
+main{max-width:1100px;margin:0 auto;padding:0 max(4vw,12px) 40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+h1{font-size:clamp(24px,5vw,34px);font-weight:900;font-style:italic;margin:18px 0 0}
+h2{font-size:20px;margin:0 0 12px;font-weight:800}
+label{display:block;font-size:14px;color:var(--mut);font-weight:600;margin-top:12px}
+input{width:100%;min-height:46px;margin-top:4px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Archivo,sans-serif}
+input:focus-visible,button:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+header .btn{color:#fff;border-color:#3a463a;min-height:36px;padding:4px 12px}
+.err{color:var(--bad);font-weight:600;margin-top:10px}
+#login{max-width:420px;margin-inline:auto}
+#login .btn{width:100%;margin-top:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.kpi b{display:block;font-size:32px;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mut)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.tools input{flex:1 1 200px;margin:0;width:auto}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;cursor:pointer;user-select:none}
+th[aria-sort=ascending]::after{content:" ▴"}th[aria-sort=descending]::after{content:" ▾"}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.id{font-family:ui-monospace,monospace;font-size:12px;color:var(--mut)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--line)}
+.dot.hoy{background:var(--g)}.dot.sem{background:#e0b01a}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">DRAGUR <small>FLORIDA · ADMIN</small></div>
+  <div class="who" id="who" hidden><span id="whoMail"></span><button class="btn" id="salir">Cerrar sesión</button></div>
+</header>
+<main>
+  <section class="panel" id="login" hidden>
+    <h2>Ingreso de administrador</h2>
+    <form id="loginForm">
+      <label for="em">Email</label>
+      <input id="em" type="email" autocomplete="username" required>
+      <label for="pw">Contraseña</label>
+      <input id="pw" type="password" autocomplete="current-password" required>
+      <button class="btn pri" type="submit" id="entrar">Entrar</button>
+      <div class="err" id="lErr" hidden></div>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+    <h1>Uso de la app</h1>
+    <div class="kpis" style="margin-top:14px">
+      <div class="kpi"><b id="kTot">–</b><span>Usuarios registrados</span></div>
+      <div class="kpi"><b id="kHoy">–</b><span>Usaron la app hoy</span></div>
+      <div class="kpi"><b id="k7">–</b><span>Activos últimos 7 días</span></div>
+      <div class="kpi"><b id="kNue">–</b><span>Nuevos últimos 7 días</span></div>
+      <div class="kpi"><b id="kUsos">–</b><span>Aperturas en total</span></div>
+    </div>
+    <section class="panel">
+      <div class="tools">
+        <input type="search" id="q" placeholder="Buscar por nombre…" aria-label="Buscar por nombre">
+        <button class="btn" id="recargar">Actualizar</button>
+        <button class="btn" id="csv">Descargar CSV</button>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead><tr>
+            <th data-k="nombre">Nombre</th>
+            <th data-k="primer_ingreso">Primer ingreso</th>
+            <th data-k="ultimo_uso" aria-sort="descending">Último uso</th>
+            <th data-k="usos" class="n">Aperturas</th>
+            <th data-k="id">ID</th>
+          </tr></thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+      <div class="note" id="info"></div>
+    </section>
+  </div>
+  <div class="err panel" id="gErr" hidden></div>
+</main>
+
+<script src="config.js"></script>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const CFG = window.DG_CONFIG || {};
+const $ = (id) => document.getElementById(id);
+const fallo = (m) => { $("gErr").textContent = m; $("gErr").hidden = false; };
+
+if (!CFG.SUPABASE_URL || CFG.SUPABASE_URL.includes("TU-PROYECTO")) {
+  fallo("Falta configurar config.js con los datos de Supabase.");
+  throw new Error("sin config");
+}
+
+// Sesión del admin separada de la app y guardada solo mientras la pestaña esté abierta.
+const sb = createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, {
+  auth: { storageKey: "dg-admin-auth", storage: window.sessionStorage, persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+});
+
+let filas = [], orden = { k: "ultimo_uso", dir: -1 };
+const fmt = new Intl.DateTimeFormat("es-UY", { dateStyle: "short", timeStyle: "short", timeZone: "America/Montevideo" });
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const diaUY = (d) => new Date(d).toLocaleDateString("en-CA", { timeZone: "America/Montevideo" });
+
+function mostrarLogin(msg) {
+  $("panel").hidden = true; $("who").hidden = true; $("login").hidden = false;
+  if (msg) { $("lErr").textContent = msg; $("lErr").hidden = false; }
+}
+
+async function comprobar() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session || session.user.is_anonymous) return mostrarLogin();
+  const { data: ok, error } = await sb.rpc("es_admin");
+  if (error || !ok) {
+    await sb.auth.signOut({ scope: "local" });
+    return mostrarLogin("Esta cuenta no tiene permiso de administrador.");
+  }
+  $("login").hidden = true; $("panel").hidden = false; $("who").hidden = false;
+  $("whoMail").textContent = session.user.email || "";
+  cargar();
+}
+
+async function cargar() {
+  $("info").textContent = "Cargando…";
+  const todas = [];
+  for (let desde = 0; ; desde += 1000) {
+    const { data, error } = await sb.from("usuarios")
+      .select("id,nombre,primer_ingreso,ultimo_uso,usos")
+      .order("ultimo_uso", { ascending: false }).range(desde, desde + 999);
+    if (error) { $("info").textContent = "Error: " + error.message; return; }
+    todas.push(...data);
+    if (data.length < 1000) break;
+  }
+  filas = todas;
+  const ahora = Date.now(), hoy = diaUY(ahora), sem = ahora - 7 * 864e5;
+  $("kTot").textContent = filas.length;
+  $("kHoy").textContent = filas.filter((r) => diaUY(r.ultimo_uso) === hoy).length;
+  $("k7").textContent = filas.filter((r) => +new Date(r.ultimo_uso) >= sem).length;
+  $("kNue").textContent = filas.filter((r) => +new Date(r.primer_ingreso) >= sem).length;
+  $("kUsos").textContent = filas.reduce((s, r) => s + (r.usos || 0), 0);
+  pintar();
+  $("info").textContent = "Actualizado " + fmt.format(new Date()) + " · Verde: usó hoy · Amarillo: últimos 7 días.";
+}
+
+function pintar() {
+  const q = $("q").value.trim().toLowerCase();
+  const { k, dir } = orden, hoy = diaUY(Date.now()), sem = Date.now() - 7 * 864e5;
+  const lista = filas.filter((r) => !q || r.nombre.toLowerCase().includes(q))
+    .sort((a, b) => (a[k] > b[k] ? 1 : a[k] < b[k] ? -1 : 0) * dir);
+  $("filas").innerHTML = lista.map((r) => {
+    const c = diaUY(r.ultimo_uso) === hoy ? "hoy" : +new Date(r.ultimo_uso) >= sem ? "sem" : "";
+    return `<tr><td><span class="dot ${c}"></span>${esc(r.nombre)}</td><td>${fmt.format(new Date(r.primer_ingreso))}</td><td>${fmt.format(new Date(r.ultimo_uso))}</td><td class="n">${r.usos}</td><td class="id" title="${r.id}">${r.id.slice(0, 8)}</td></tr>`;
+  }).join("") || `<tr><td colspan="5">Sin registros${q ? " para esa búsqueda" : ""}.</td></tr>`;
+  document.querySelectorAll("th[data-k]").forEach((th) =>
+    th.setAttribute("aria-sort", th.dataset.k === k ? (dir > 0 ? "ascending" : "descending") : "none"));
+}
+
+document.querySelectorAll("th[data-k]").forEach((th) => th.addEventListener("click", () => {
+  orden = { k: th.dataset.k, dir: orden.k === th.dataset.k ? -orden.dir : (th.dataset.k === "nombre" ? 1 : -1) };
+  pintar();
+}));
+$("q").addEventListener("input", pintar);
+$("recargar").addEventListener("click", cargar);
+$("csv").addEventListener("click", () => {
+  const cel = (v) => `"${String(v).replace(/"/g, '""')}"`;
+  const txt = ["nombre,primer_ingreso,ultimo_uso,aperturas,id"]
+    .concat(filas.map((r) => [r.nombre, fmt.format(new Date(r.primer_ingreso)), fmt.format(new Date(r.ultimo_uso)), r.usos, r.id].map(cel).join(",")))
+    .join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["﻿" + txt], { type: "text/csv;charset=utf-8" }));
+  a.download = "usuarios-dragur-florida.csv"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+$("loginForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  $("lErr").hidden = true; $("entrar").disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $("em").value.trim(), password: $("pw").value });
+  $("entrar").disabled = false; $("pw").value = "";
+  if (error) return mostrarLogin("Email o contraseña incorrectos.");
+  comprobar();
+});
+$("salir").addEventListener("click", async () => { await sb.auth.signOut(); filas = []; $("filas").innerHTML = ""; mostrarLogin(); });
+
+comprobar();
+</script>
+</body>
+</html>
