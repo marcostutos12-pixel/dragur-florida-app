@@ -123,6 +123,10 @@ input[type=email],input[type=password],#uPw{width:100%;min-height:46px;margin-to
 .pwrow button{margin-top:4px;min-width:76px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
 #uDlg .lnk{display:block;width:100%;margin-top:10px;min-height:40px;border:0;background:transparent;color:var(--gd);font:700 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer}
 /* Encabezado Takeoff */
+.beta{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 10px;border-radius:999px;background:#ffd400;color:#111;font:900 14px Archivo,sans-serif;font-style:normal;letter-spacing:.06em;transform:translateY(-6px)}
+.betab{margin-top:12px;padding:10px 12px;border-radius:12px;background:#1d2a12;border:1px solid #3a4f1f;color:#dfe8d0;font-size:14px;line-height:1.4;max-width:60ch}
+.betab b{color:#ffd400}
+.bnote{font-size:13px;background:#fff8d6;color:#4a3d00;border:1px solid #f0dc7a;border-radius:10px;padding:8px 12px;margin:0 0 12px}
 .dlogo{width:26px;height:26px;flex:none;border-radius:4px}
 header h1{letter-spacing:-.01em}
 header .autor{margin:14px 0 6px;padding-top:12px;border-top:1px solid #2a332a;font-size:15px;color:#b9c4b9}
@@ -159,10 +163,11 @@ header .autor b{color:#fff;font-weight:800}
   <div class="logo"><img class="dlogo" src="img/logo-dragur.png" alt="" width="26" height="26">DRAGUR <small>FLORIDA</small>
     <span class="uchip" id="uChip" hidden>👤 <b id="uNombre"></b><button type="button" id="uCambiar">Salir</button></span>
   </div>
-  <h1>Takeoff</h1>
+  <h1>Takeoff <span class="beta">BETA</span></h1>
   <div class="rol">Parámetros de aplicación con dron</div>
   <div class="autor"><b>Marcos Díaz</b> · Piloto de dron agrícola hace más de 3 años</div>
   <p>Elegí qué vas a aplicar y con qué dron. Valores de referencia sugeridos por Dragur Florida.</p>
+  <div class="betab">🚀 <b>Versión beta gratis.</b> Estamos probando la app: por ahora es gratuita y más adelante pasará a ser de pago (mensual o anual). Te avisaremos antes.</div>
   <div class="offp" id="offP" hidden>📡 Sin señal · funcionando sin internet</div>
 </header>
 <main>
@@ -298,7 +303,7 @@ header .autor b{color:#fff;font-weight:800}
   <button class="btn save" type="button" id="instBtn">Instalar</button>
   <button class="x" type="button" id="instX" aria-label="Cerrar">×</button>
 </div>
-<footer><b>Takeoff</b> · Creado por Marcos Díaz · Dragur Florida<br>WhatsApp <a href="https://wa.me/59891663934">091 663 934</a> · Instagram <a href="https://instagram.com/marcoss_175">@marcoss_175</a><br>Ajustar siempre según producto, dosis y condiciones del día.<br><small>Esta app guarda tu nombre, tu email y las fechas de uso para saber cuánto se usa.</small></footer>
+<footer><b>Takeoff</b> (beta gratuita) · Creado por Marcos Díaz · Dragur Florida<br>WhatsApp <a href="https://wa.me/59891663934">091 663 934</a> · Instagram <a href="https://instagram.com/marcoss_175">@marcoss_175</a><br>Ajustar siempre según producto, dosis y condiciones del día.<br><small>Esta app guarda tu nombre, tu email y las fechas de uso para saber cuánto se usa.</small></footer>
 
 <dialog id="uDlg" aria-labelledby="uTit">
   <form id="uForm" novalidate>
@@ -325,7 +330,7 @@ header .autor b{color:#fff;font-weight:800}
     </div>
     <div id="uErr" role="alert" hidden></div>
     <div id="uOk" role="status" hidden></div>
-    <div class="aviso" id="uAviso">🔒 Se guardan tu nombre, tu email y las fechas en que usás la app (primer ingreso y último uso). Solo los ve el administrador de Dragur Florida.</div>
+    <div class="aviso" id="uAviso"><b>Versión beta gratis:</b> más adelante la app pasará a ser de pago (mensual o anual); te avisaremos antes.<br>🔒 Se guardan tu nombre, tu email y las fechas en que usás la app (primer ingreso y último uso). Solo los ve el administrador de Dragur Florida.</div>
     <button class="btn save" type="submit" id="uBtn">Crear cuenta</button>
     <button type="button" class="lnk" id="uOlvide" hidden>¿Olvidaste tu contraseña?</button>
     <button type="button" class="lnk" id="uVolver" hidden>← Volver a ingresar</button>

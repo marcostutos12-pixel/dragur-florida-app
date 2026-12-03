@@ -1,6 +1,6 @@
 // Service worker — hace que la app abra y calcule sin internet.
 // ⚠️ Con CADA cambio que subas a GitHub, subí este número (v1 → v2 → v3…).
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "dg-" + VERSION;
 
 const APP = [
