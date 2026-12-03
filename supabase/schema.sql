@@ -1,15 +1,17 @@
 -- =============================================================
---  Registro de uso — Parámetros Dragur Florida
+--  Registro de uso — Parámetros Dragur Florida (instalación desde cero)
+--  Si ya lo tenías instalado, ejecutá solo supabase/cuentas.sql
 --  Pegar TODO en Supabase → SQL Editor → Run (una sola vez).
 -- =============================================================
 
--- 1) Tabla de usuarios anónimos (un registro por navegador/usuario)
+-- 1) Tabla de usuarios (un registro por cuenta)
 create table if not exists public.usuarios (
   id             uuid primary key references auth.users(id) on delete cascade,
   nombre         text not null check (char_length(nombre) between 1 and 60),
   primer_ingreso timestamptz not null default now(),
   ultimo_uso     timestamptz not null default now(),
-  usos           integer not null default 1
+  usos           integer not null default 1,
+  email          text
 );
 create index if not exists usuarios_ultimo_uso_idx on public.usuarios (ultimo_uso desc);
 
@@ -46,8 +48,8 @@ create policy "el admin ve todos" on public.usuarios
   for select to authenticated
   using ((select public.es_admin()));
 
--- 5) Única forma de escribir: esta función.
---    Primer ingreso → crea el registro con el nombre.
+-- 5) Única forma de escribir: esta función (solo cuentas con email).
+--    Primer ingreso → crea el registro con nombre y email.
 --    Siguientes     → actualiza último uso (la fecha la pone el servidor).
 create or replace function public.registrar_uso(p_nombre text default null)
 returns public.usuarios
@@ -55,17 +57,24 @@ language plpgsql security definer set search_path = ''
 as $$
 declare
   r public.usuarios;
-  n text := left(nullif(btrim(coalesce(p_nombre, '')), ''), 60);
+  j jsonb := auth.jwt();
+  e text := nullif(btrim(coalesce(j ->> 'email', '')), '');
+  n text := left(coalesce(nullif(btrim(p_nombre), ''),
+                          nullif(btrim(j -> 'user_metadata' ->> 'nombre'), '')), 60);
 begin
   if auth.uid() is null then
     raise exception 'Sin sesión';
   end if;
+  if coalesce((j ->> 'is_anonymous')::boolean, false) or e is null then
+    raise exception 'Necesitás una cuenta con email';
+  end if;
 
-  insert into public.usuarios (id, nombre)
-  values (auth.uid(), coalesce(n, 'Sin nombre'))
+  insert into public.usuarios (id, nombre, email)
+  values (auth.uid(), coalesce(n, 'Sin nombre'), lower(e))
   on conflict (id) do update
     set ultimo_uso = now(),
         usos       = public.usuarios.usos + 1,
+        email      = excluded.email,
         nombre     = case when public.usuarios.nombre = 'Sin nombre' and n is not null
                           then n else public.usuarios.nombre end
   returning * into r;

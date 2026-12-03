@@ -1,13 +1,19 @@
-# Parámetros Dragur Florida — con registro de uso
+# Takeoff — Parámetros de dron · Dragur Florida
 
-App estática (HTML + JS) lista para Vercel. Registra quién la usa **sin correo ni contraseña**, con usuarios anónimos de Supabase.
+App estática (HTML + JS) lista para Vercel. Cada cliente entra con **email y contraseña** (Supabase Auth): un email = una cuenta, sin usuarios repetidos.
 
 ```
-index.html        la app (con el aviso y "Cambiar usuario")
-registro.js       registro anónimo: nombre, primer ingreso, último uso
+index.html        la app (ventana de cuenta y botón "Salir")
+registro.js       cuentas (crear, ingresar, recuperar contraseña) y registro de uso
 admin.html        panel privado (tu-sitio.vercel.app/admin)
 config.js         URL y clave pública de Supabase  ← completar
-supabase/schema.sql  tablas, permisos y reglas de seguridad
+supabase/schema.sql  tablas, permisos y reglas de seguridad (instalación nueva)
+supabase/cuentas.sql actualización a cuentas con email (si ya estaba instalado)
+supabase/consejos.sql sección de consejos de pilotos
+consejos.js       consejos: publicar, leer, filtrar por tema, borrar
+sw.js             funciona sin internet (subir VERSION con cada cambio)
+manifest.webmanifest + icons/  instalar en la pantalla de inicio
+img/logo-dragur.png  logo del encabezado
 vercel.json       configuración de Vercel
 img/              fotos de los tornillos sinfín
 ```
@@ -38,11 +44,25 @@ Después:
 
 ## Cómo funciona
 
-- **Primer ingreso:** pide solo el nombre, muestra el aviso y crea un usuario anónimo con un ID único.
-- **Siguientes veces:** el navegador recuerda la sesión, no pide nada y actualiza el *último uso* (también si vuelve a la app después de 30 min). La fecha la pone el servidor, no el celular.
-- **Sin señal:** la app funciona igual; el registro se envía cuando vuelve la conexión.
-- **Cambiar usuario:** botón arriba a la derecha. Cierra la sesión y pide otro nombre (para celulares compartidos). Las tareas guardadas quedan en el celular.
-- **Privacidad:** cada visitante solo puede leer su propio registro y no puede escribir directo en la tabla; solo vos (cuenta en `admins`, con email y contraseña) ves todos. Aunque alguien cree una cuenta con email, no ve nada si no está en `admins`.
+- **Primer ingreso:** ventana "Crear cuenta" (nombre, email, contraseña) o "Ingresar". No se puede usar la app sin cuenta.
+- **Un email = una cuenta:** si alguien intenta crear otra con el mismo email, le pide ingresar.
+- **Siguientes veces:** el celular recuerda la sesión y no pide nada. Actualiza el *último uso* (también si vuelve tras 30 min). La fecha la pone el servidor.
+- **Otro celular:** entra con el mismo email y contraseña; sigue siendo el mismo usuario.
+- **¿Olvidaste tu contraseña?:** manda un email con un enlace para crear una nueva (Supabase → Authentication → URL Configuration → *Site URL* tiene que ser el link de Vercel).
+- **Sin señal:** si ya ingresó antes, la app funciona igual; el registro se envía cuando vuelve la conexión. La primera vez necesita internet.
+- **Salir:** botón arriba a la derecha. Las tareas guardadas quedan en el celular.
+- **Privacidad:** cada usuario solo puede leer su propio registro y no puede escribir directo en la tabla; solo vos (cuenta en `admins`) ves todos.
+- **Usuarios viejos** (de solo nombre): quedan en el panel como "sin cuenta (viejo)".
+
+## Sin internet
+- La primera vez que se abre con internet guarda todo en el celular; después abre y calcula sin señal ("📡 Sin señal").
+- Aviso "Instalá Takeoff" (Android: botón Instalar; iPhone: Compartir → Agregar a inicio).
+- ⚠️ Con cada cambio subí el número `VERSION` de `sw.js` (v1 → v2…).
+
+## Consejos de pilotos
+- Los usuarios con cuenta publican consejos por tema (General, Líquidos, Sólidos, Mantenimiento, Clima, Otro), máx. 1000 letras y 10 por día.
+- El nombre lo pone el servidor (nadie publica con el nombre de otro). Cada uno borra los suyos; vos, ingresando a la app con tu cuenta de admin, podés borrar cualquiera y los tuyos salen con "✔ Dragur Florida".
+- Sin señal se ven los últimos consejos guardados.
 
 ## Recomendado
 

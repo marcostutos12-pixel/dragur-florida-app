@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Parámetros Dragur Florida Marcos Diaz</title>
+<title>Takeoff · Parámetros de dron · Dragur Florida</title>
+<meta name="description" content="Takeoff: parámetros de aplicación con dron agrícola, calculadora de caldo y consejos de pilotos. Por Marcos Díaz · Dragur Florida.">
+<meta name="theme-color" content="#0f120f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Takeoff">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -102,18 +111,59 @@ footer a{color:var(--gd)}
 .dbtns{display:flex;gap:10px}.dbtns .btn{flex:1;margin-top:6px}
 #uDlg .aviso{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:14px 0 0}
 #uDlg .btn{width:100%;margin-top:14px}
-#uErr{color:var(--bad);font-size:14px;margin-top:6px}
+#uErr{color:var(--bad);font-size:14px;margin-top:10px;font-weight:600}
+#uOk{color:var(--gd);font-size:14px;margin-top:10px;font-weight:600}
+#uDlg [hidden]{display:none!important}
+#uDlg label.in{margin-top:12px}
+input[type=email],input[type=password],#uPw{width:100%;min-height:46px;margin-top:4px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Archivo,sans-serif}
+.utabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.utabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mut);font:700 15px Archivo,sans-serif;cursor:pointer}
+.utabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.pwrow{display:flex;gap:6px;align-items:stretch}.pwrow input{flex:1}
+.pwrow button{margin-top:4px;min-width:76px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+#uDlg .lnk{display:block;width:100%;margin-top:10px;min-height:40px;border:0;background:transparent;color:var(--gd);font:700 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer}
+/* Encabezado Takeoff */
+.dlogo{width:26px;height:26px;flex:none;border-radius:4px}
+header h1{letter-spacing:-.01em}
+header .autor{margin:14px 0 6px;padding-top:12px;border-top:1px solid #2a332a;font-size:15px;color:#b9c4b9}
+header .autor b{color:#fff;font-weight:800}
+.offp{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;background:#3a2a10;color:#ffc46b;font-size:14px;font-weight:700}
+.offp[hidden]{display:none}
+/* Aviso de instalar */
+.inst{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:16px;background:#0f120f;color:#eef2ee;box-shadow:0 8px 30px rgba(0,0,0,.35);border:1px solid #2a332a}
+.inst[hidden]{display:none}
+.inst img{width:44px;height:44px;border-radius:10px;flex:none}
+.inst div{flex:1;font-size:14px;line-height:1.35}.inst b{display:block;font-size:15px}
+.inst .btn{margin:0;min-height:40px;padding:6px 14px}
+.inst .x{border:0;background:transparent;color:#9aa59a;font-size:22px;min-width:40px;min-height:40px;cursor:pointer}
+/* Consejos */
+.kform textarea{width:100%;min-height:96px;margin-top:4px;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px/1.45 Archivo,sans-serif;resize:vertical}
+.kform textarea:focus-visible,.kform select:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.kform .kfila{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.kfiltro{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-top:16px;scrollbar-width:none}
+.kfiltro button{flex:none;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.kfiltro button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.klista{display:grid;gap:10px;margin-top:6px}
+.kc{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kc .kh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.kc .kh b{color:var(--ink);font-size:15px}
+.kc .tema{padding:1px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+.kc .of{color:var(--gd);font-weight:800}
+.kc p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.kc .kdel{margin-left:auto;border:0;background:transparent;color:var(--bad);font:600 13px Archivo,sans-serif;min-height:32px;cursor:pointer}
+#kMsg.err{color:var(--bad);font-weight:600}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">DRAGUR <small>FLORIDA</small>
-    <span class="uchip" id="uChip" hidden>👤 <b id="uNombre"></b><button type="button" id="uCambiar">Cambiar usuario</button></span>
+  <div class="logo"><img class="dlogo" src="img/logo-dragur.png" alt="" width="26" height="26">DRAGUR <small>FLORIDA</small>
+    <span class="uchip" id="uChip" hidden>👤 <b id="uNombre"></b><button type="button" id="uCambiar">Salir</button></span>
   </div>
-  <h1>Marcos Díaz</h1>
-  <div class="rol">Piloto de dron agrícola hace más de 3 años</div>
-  <div class="app">Parámetros de aplicación</div>
+  <h1>Takeoff</h1>
+  <div class="rol">Parámetros de aplicación con dron</div>
+  <div class="autor"><b>Marcos Díaz</b> · Piloto de dron agrícola hace más de 3 años</div>
   <p>Elegí qué vas a aplicar y con qué dron. Valores de referencia sugeridos por Dragur Florida.</p>
+  <div class="offp" id="offP" hidden>📡 Sin señal · funcionando sin internet</div>
 </header>
 <main>
   <section class="panel" id="tareasP">
@@ -210,29 +260,116 @@ footer a{color:var(--gd)}
     <div id="ck"></div>
     <button class="btn" id="reset">Desmarcar todo</button>
   </section>
+
+  <section class="panel" id="consejosP">
+    <h2>Consejos de pilotos</h2>
+    <p class="note" style="margin-top:0">Compartí lo que te sirvió en el campo para ayudar a otros. Lo ven todos los usuarios con tu nombre.</p>
+    <form class="kform" id="kForm" novalidate>
+      <label class="in" for="kTema" style="margin-top:12px">Tema</label>
+      <select id="kTema">
+        <option>General</option><option>Líquidos</option><option>Sólidos</option>
+        <option>Mantenimiento</option><option>Clima</option><option>Otro</option>
+      </select>
+      <label class="in" for="kTxt" style="margin-top:12px">Tu consejo</label>
+      <textarea id="kTxt" maxlength="1000" placeholder="Ej.: con raigrás liviano bajé a 6 m de ancho y quedó parejo."></textarea>
+      <div class="kfila">
+        <button class="btn save" type="submit" id="kBtn">Publicar</button>
+        <span class="note" id="kCnt">0 / 1000</span>
+      </div>
+      <div class="note" id="kMsg" role="status"></div>
+    </form>
+    <div class="kfiltro" id="kFiltro">
+      <button type="button" data-t="" aria-pressed="true">Todos</button>
+      <button type="button" data-t="General" aria-pressed="false">General</button>
+      <button type="button" data-t="Líquidos" aria-pressed="false">Líquidos</button>
+      <button type="button" data-t="Sólidos" aria-pressed="false">Sólidos</button>
+      <button type="button" data-t="Mantenimiento" aria-pressed="false">Mantenimiento</button>
+      <button type="button" data-t="Clima" aria-pressed="false">Clima</button>
+      <button type="button" data-t="Otro" aria-pressed="false">Otro</button>
+    </div>
+    <div class="klista" id="kLista"></div>
+    <button class="btn" type="button" id="kMas" hidden>Ver más</button>
+    <p class="note">Son experiencias de usuarios: verificá siempre con la etiqueta del producto y las condiciones del día.</p>
+  </section>
 </main>
-<footer>Creado por Marcos Díaz · Dragur Florida<br>WhatsApp <a href="https://wa.me/59891663934">091 663 934</a> · Instagram <a href="https://instagram.com/marcoss_175">@marcoss_175</a><br>Ajustar siempre según producto, dosis y condiciones del día.<br><small>Esta app guarda tu nombre y las fechas de uso para saber cuánto se usa.</small></footer>
+<div class="inst" id="inst" hidden role="dialog" aria-label="Instalar la app">
+  <img src="icons/icon-192.png" alt="">
+  <div><b>Instalá Takeoff</b><span id="instTxt">Tenela en la pantalla de inicio y usala sin internet.</span></div>
+  <button class="btn save" type="button" id="instBtn">Instalar</button>
+  <button class="x" type="button" id="instX" aria-label="Cerrar">×</button>
+</div>
+<footer><b>Takeoff</b> · Creado por Marcos Díaz · Dragur Florida<br>WhatsApp <a href="https://wa.me/59891663934">091 663 934</a> · Instagram <a href="https://instagram.com/marcoss_175">@marcoss_175</a><br>Ajustar siempre según producto, dosis y condiciones del día.<br><small>Esta app guarda tu nombre, tu email y las fechas de uso para saber cuánto se usa.</small></footer>
 
 <dialog id="uDlg" aria-labelledby="uTit">
   <form id="uForm" novalidate>
-    <h2 id="uTit">¡Bienvenido!</h2>
-    <p>Para empezar, decinos tu nombre. No hace falta correo ni contraseña.</p>
-    <label class="in" for="uIn">Tu nombre</label>
-    <input type="text" id="uIn" maxlength="60" autocomplete="name" placeholder="Ej.: Juan Pérez" required>
-    <div id="uErr" hidden>Escribí tu nombre para continuar.</div>
-    <div class="aviso">🔒 Se guardarán tu nombre y las fechas en que usás la app (primer ingreso y último uso). Solo los ve el administrador de Dragur Florida.</div>
-    <button class="btn save" type="submit">Entrar</button>
+    <div class="utabs" id="uTabs">
+      <button type="button" data-m="crear" aria-pressed="true">Crear cuenta</button>
+      <button type="button" data-m="entrar" aria-pressed="false">Ingresar</button>
+    </div>
+    <h2 id="uTit">Creá tu cuenta</h2>
+    <p id="uTxt">Se hace una sola vez. Después entrás con tu email desde cualquier celular.</p>
+    <div id="fNombre">
+      <label class="in" for="uIn">Tu nombre</label>
+      <input type="text" id="uIn" maxlength="60" autocomplete="name" placeholder="Ej.: Juan Pérez">
+    </div>
+    <div id="fEmail">
+      <label class="in" for="uEm">Email</label>
+      <input type="email" id="uEm" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="tucorreo@gmail.com">
+    </div>
+    <div id="fPw">
+      <label class="in" for="uPw" id="uPwL">Contraseña (mínimo 6 caracteres)</label>
+      <div class="pwrow">
+        <input type="password" id="uPw" maxlength="72" autocomplete="new-password">
+        <button type="button" id="uVer" aria-pressed="false" aria-label="Mostrar contraseña">Ver</button>
+      </div>
+    </div>
+    <div id="uErr" role="alert" hidden></div>
+    <div id="uOk" role="status" hidden></div>
+    <div class="aviso" id="uAviso">🔒 Se guardan tu nombre, tu email y las fechas en que usás la app (primer ingreso y último uso). Solo los ve el administrador de Dragur Florida.</div>
+    <button class="btn save" type="submit" id="uBtn">Crear cuenta</button>
+    <button type="button" class="lnk" id="uOlvide" hidden>¿Olvidaste tu contraseña?</button>
+    <button type="button" class="lnk" id="uVolver" hidden>← Volver a ingresar</button>
   </form>
 </dialog>
 <dialog id="cDlg" class="udlg" aria-labelledby="cTit">
   <div class="dbody">
-    <h2 id="cTit">¿Cambiar de usuario?</h2>
-    <p>Se cerrará la sesión de <b id="cNombre"></b> en este dispositivo y se pedirá otro nombre.</p>
-    <div class="dbtns"><button class="btn" type="button" id="cNo">Cancelar</button><button class="btn save" type="button" id="cSi">Cambiar</button></div>
+    <h2 id="cTit">¿Salir de la cuenta?</h2>
+    <p>Se cerrará la sesión de <b id="cNombre"></b> en este celular. Para volver a entrar vas a necesitar tu email y contraseña.</p>
+    <div class="dbtns"><button class="btn" type="button" id="cNo">Cancelar</button><button class="btn save" type="button" id="cSi">Salir</button></div>
   </div>
 </dialog>
 <script src="config.js"></script>
 <script type="module" src="registro.js"></script>
+<script type="module" src="consejos.js"></script>
+<script>
+// Funciona sin internet: service worker + aviso de "Sin señal" + aviso para instalar.
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+{
+  const off = document.getElementById("offP");
+  const pintar = () => { off.hidden = navigator.onLine; };
+  addEventListener("online", pintar); addEventListener("offline", pintar); pintar();
+
+  const ban = document.getElementById("inst"), btn = document.getElementById("instBtn");
+  const instalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  let cerrado = false; try { cerrado = localStorage.getItem("dgInst") === "no"; } catch {}
+  let evento = null;
+  const mostrar = () => { if (!instalada && !cerrado) ban.hidden = false; };
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); evento = e; btn.hidden = false; mostrar(); });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    btn.hidden = true;
+    document.getElementById("instTxt").textContent = "Tocá Compartir ⬆️ y después “Agregar a inicio”. Funciona sin internet.";
+    setTimeout(mostrar, 1500);
+  }
+  btn.addEventListener("click", async () => {
+    if (!evento) return;
+    evento.prompt(); await evento.userChoice.catch(() => {}); evento = null; ban.hidden = true;
+  });
+  document.getElementById("instX").addEventListener("click", () => {
+    ban.hidden = true; try { localStorage.setItem("dgInst", "no"); } catch {}
+  });
+  addEventListener("appinstalled", () => { ban.hidden = true; });
+}
+</script>
 
 <script>
 {
