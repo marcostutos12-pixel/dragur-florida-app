@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Takeoff · Parámetros de dron · Dragur Florida</title>
+<meta name="description" content="Takeoff: parámetros de aplicación con dron agrícola, calculadora de caldo y consejos de pilotos. Por Marcos Díaz · Dragur Florida.">
+<meta name="theme-color" content="#0f120f">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Takeoff">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: herramienta de campo, directa, para usar con el celular al lado del dron
+   IDEA: la ficha de configuración que el técnico mira antes de despegar
+   PICTURE: dron visto de frente con la franja de aplicación acotada (ancho y altura), gotas o gránulos
+   COLOUR and TYPE: verde Dragur sobre negro/blanco; Archivo 900 en itálica como el logo
+   LAYOUT: selector arriba, ficha grande con dibujo, después condiciones, calculadora y checklist */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f3,#0c0f0c);--card:light-dark(#fff,#161a16);--ink:light-dark(#111,#eef2ee);--mut:light-dark(#5b645b,#9aa59a);--line:light-dark(#dfe5dd,#283028);--g:#3cb43c;--gd:light-dark(#1f7a24,#5fd35f);--warn:#e0761a;--bad:#d23b3b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{background:#0f120f;color:#fff;padding:18px max(5vw,16px) 22px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-style:italic;letter-spacing:.04em;font-size:15px;color:#b9c4b9}
+.logo small{color:var(--g);font-size:11px;font-style:normal;font-weight:800}
+h1{font-size:clamp(34px,8vw,54px);line-height:1;margin:16px 0 4px;font-weight:900;font-style:italic;text-wrap:balance}
+header .rol{color:var(--g);font-weight:800;font-size:clamp(16px,3.6vw,20px)}
+header .app{font-size:20px;font-weight:800;font-style:italic;margin:18px 0 2px;padding-top:14px;border-top:1px solid #2a332a}
+header p{margin:0;color:#b9c4b9;max-width:60ch}
+main{max-width:1000px;margin:0 auto;padding:0 max(4vw,12px) 40px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+h2{font-size:20px;margin:0 0 12px;font-weight:800}
+.lbl{font-size:14px;color:var(--mut);font-weight:600;margin:12px 0 6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 0;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px Archivo,sans-serif;cursor:pointer}
+.seg.big button{font-size:19px;font-weight:800;min-height:58px}
+.seg.pm button{flex:1 1 64px;font-size:15px;padding:6px}
+#batches .vals{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.seg button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.seg button:focus-visible,input:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.ficha{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:center}
+.fig{position:relative;aspect-ratio:4/3;background:linear-gradient(light-dark(#e7f3e4,#132013),light-dark(#cfe8c8,#0f1a0f));border-radius:14px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.v b{display:block;font-size:clamp(24px,4.5vw,32px);font-weight:900;line-height:1.1;white-space:nowrap}
+.v span{font-size:13px;color:var(--mut)}
+.v.main{grid-column:1/-1;background:var(--g);border-color:var(--g);color:#fff}.v.main span{color:#e6f6e6}
+.extra{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.extra li{padding-left:18px;position:relative}.extra li::before{content:"";position:absolute;left:2px;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--g)}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+label.in{display:block;font-size:14px;color:var(--mut);font-weight:600}
+input[type=number]{width:100%;min-height:46px;margin-top:4px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px Archivo,sans-serif}
+.estado{margin-top:12px;display:grid;gap:6px}
+.estado div{padding:10px 12px;border-radius:10px;font-weight:600}
+.ok{background:light-dark(#e3f5e1,#14301a);color:var(--gd)}.mal{background:light-dark(#fde5e5,#3a1616);color:light-dark(#a22,#ff8c8c)}.med{background:light-dark(#fdeedd,#3a2613);color:light-dark(#9a4c0c,#ffb070)}
+.total{font-size:clamp(28px,6vw,40px);font-weight:900;margin-top:10px}
+.ref{width:100%;border-collapse:collapse;font-size:15px}
+.ref th,.ref td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.ref th{color:var(--mut);font-weight:600;width:40%}
+.ck h3{font-size:15px;margin:16px 0 6px;color:var(--gd)}
+.ck label{display:flex;gap:10px;align-items:center;min-height:40px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ck input{width:22px;height:22px;accent-color:var(--g);flex:none}
+.ck input:checked+span{color:var(--mut);text-decoration:line-through}
+.bar{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:6px 0 4px}.bar i{display:block;height:100%;background:var(--g);transition:width .3s}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer;margin-top:12px}
+.prow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 44px;gap:8px;margin-bottom:8px;align-items:end}
+.prow .pb{grid-column:1/-1}
+.prow button{min-height:46px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--mut);font-size:20px;cursor:pointer}
+input[type=text],select{width:100%;min-height:46px;margin-top:4px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Archivo,sans-serif}
+.ref td.n,.ref th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+@media(max-width:600px){.prow .pb{grid-column:1/-1}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;text-align:left;display:flex;justify-content:space-between;gap:10px}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600}.prow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.prow .pn{grid-column:1/-1}}
+.btn.save{background:var(--g);border-color:var(--g);color:#fff}
+details.t{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}
+details.t summary{cursor:pointer;padding:12px 14px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:48px}
+details.t summary::-webkit-details-marker{display:none}
+details.t summary b{display:block}details.t summary small{color:var(--mut)}
+details.t summary::after{content:"▾";color:var(--mut)}details.t[open] summary::after{content:"▴"}
+.tb{padding:0 14px 12px}.tb .btn{margin-right:6px}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:20px}
+footer a{color:var(--gd)}
+@media(max-width:700px){.ficha{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@keyframes fall{from{transform:translateY(-8px);opacity:0}to{transform:translateY(0);opacity:1}}
+.drop{animation:fall 1.4s ease-in infinite}
+.seg.wrap button{flex:1 1 140px}
+.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.sfc{border:2px solid var(--line);border-radius:12px;overflow:hidden;transition:opacity .2s}
+.sfc img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#222}
+.sfc div{padding:8px 10px}.sfc b{display:block;font-size:17px}.sfc span{font-size:14px;color:var(--mut)}
+.sfc.si{border-color:var(--g)}.sfc.si b::after{content:" ✓ Sirve";color:var(--gd);font-size:14px}
+.sfc.no{opacity:.4}
+.sf.disco .sfc img{aspect-ratio:4/3;object-fit:contain;background:#fff}
+.uchip{display:flex;align-items:center;gap:8px;margin-left:auto;font:600 14px Archivo,sans-serif;font-style:normal;letter-spacing:0;color:#dfe8df}
+.uchip button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid #3a463a;background:transparent;color:var(--g);font:700 13px Archivo,sans-serif;cursor:pointer}
+.uchip b{max-width:40vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uchip[hidden]{display:none}
+@media(max-width:520px){.logo{flex-wrap:wrap}.uchip{flex:1 1 100%;margin-left:0;justify-content:space-between;padding-top:6px}.uchip b{max-width:none;flex:1}}
+#uDlg,.udlg{border:0;border-radius:18px;padding:0;width:min(420px,92vw);background:var(--card);color:var(--ink)}
+#uDlg::backdrop,.udlg::backdrop{background:rgba(0,0,0,.65)}
+#uDlg form,.udlg .dbody{padding:22px}
+#uDlg h2,.udlg h2{font-size:24px;font-weight:900;font-style:italic;margin:0 0 6px}
+#uDlg p,.udlg p{margin:0 0 12px;color:var(--mut)}
+.dbtns{display:flex;gap:10px}.dbtns .btn{flex:1;margin-top:6px}
+#uDlg .aviso{font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:14px 0 0}
+#uDlg .btn{width:100%;margin-top:14px}
+#uErr{color:var(--bad);font-size:14px;margin-top:10px;font-weight:600}
+#uOk{color:var(--gd);font-size:14px;margin-top:10px;font-weight:600}
+#uDlg [hidden]{display:none!important}
+#uDlg label.in{margin-top:12px}
+input[type=email],input[type=password],#uPw{width:100%;min-height:46px;margin-top:4px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Archivo,sans-serif}
+.utabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.utabs button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mut);font:700 15px Archivo,sans-serif;cursor:pointer}
+.utabs button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.pwrow{display:flex;gap:6px;align-items:stretch}.pwrow input{flex:1}
+.pwrow button{margin-top:4px;min-width:76px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+#uDlg .lnk{display:block;width:100%;margin-top:10px;min-height:40px;border:0;background:transparent;color:var(--gd);font:700 14px Archivo,sans-serif;text-decoration:underline;cursor:pointer}
+/* Encabezado Takeoff */
+.beta{display:inline-block;vertical-align:middle;margin-left:6px;padding:3px 10px;border-radius:999px;background:#ffd400;color:#111;font:900 14px Archivo,sans-serif;font-style:normal;letter-spacing:.06em;transform:translateY(-6px)}
+.betab{margin-top:12px;padding:10px 12px;border-radius:12px;background:#1d2a12;border:1px solid #3a4f1f;color:#dfe8d0;font-size:14px;line-height:1.4;max-width:60ch}
+.betab b{color:#ffd400}
+.bnote{font-size:13px;background:#fff8d6;color:#4a3d00;border:1px solid #f0dc7a;border-radius:10px;padding:8px 12px;margin:0 0 12px}
+.dlogo{width:26px;height:26px;flex:none;border-radius:4px}
+header h1{letter-spacing:-.01em}
+header .autor{margin:14px 0 6px;padding-top:12px;border-top:1px solid #2a332a;font-size:15px;color:#b9c4b9}
+header .autor b{color:#fff;font-weight:800}
+.offp{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:999px;background:#3a2a10;color:#ffc46b;font-size:14px;font-weight:700}
+.offp[hidden]{display:none}
+/* Aviso de instalar */
+.inst{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto;padding:12px 14px;border-radius:16px;background:#0f120f;color:#eef2ee;box-shadow:0 8px 30px rgba(0,0,0,.35);border:1px solid #2a332a}
+.inst[hidden]{display:none}
+.inst img{width:44px;height:44px;border-radius:10px;flex:none}
+.inst div{flex:1;font-size:14px;line-height:1.35}.inst b{display:block;font-size:15px}
+.inst .btn{margin:0;min-height:40px;padding:6px 14px}
+.inst .x{border:0;background:transparent;color:#9aa59a;font-size:22px;min-width:40px;min-height:40px;cursor:pointer}
+/* Consejos */
+.kform textarea{width:100%;min-height:96px;margin-top:4px;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px/1.45 Archivo,sans-serif;resize:vertical}
+.kform textarea:focus-visible,.kform select:focus-visible{outline:3px solid var(--gd);outline-offset:2px}
+.kform .kfila{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.kfiltro{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-top:16px;scrollbar-width:none}
+.kfiltro button{flex:none;min-height:38px;padding:4px 14px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}
+.kfiltro button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.klista{display:grid;gap:10px;margin-top:6px}
+.kc{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kc .kh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.kc .kh b{color:var(--ink);font-size:15px}
+.kc .tema{padding:1px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-weight:600}
+.kc .of{color:var(--gd);font-weight:800}
+.kc p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.kc .kdel{margin-left:auto;border:0;background:transparent;color:var(--bad);font:600 13px Archivo,sans-serif;min-height:32px;cursor:pointer}
+#kMsg.err{color:var(--bad);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img class="dlogo" src="img/logo-dragur.png" alt="" width="26" height="26">DRAGUR <small>FLORIDA</small>
+    <span class="uchip" id="uChip" hidden>👤 <b id="uNombre"></b><button type="button" id="uCambiar">Salir</button></span>
+  </div>
+  <h1>Takeoff <span class="beta">BETA</span></h1>
+  <div class="rol">Parámetros de aplicación con dron</div>
+  <div class="autor"><b>Marcos Díaz</b> · Piloto de dron agrícola hace más de 3 años</div>
+  <p>Elegí qué vas a aplicar y con qué dron. Valores de referencia sugeridos por Dragur Florida.</p>
+  <div class="betab">🚀 <b>Versión beta gratis.</b> Estamos probando la app: por ahora es gratuita y más adelante pasará a ser de pago (mensual o anual). Te avisaremos antes.</div>
+  <div class="offp" id="offP" hidden>📡 Sin señal · funcionando sin internet</div>
+</header>
+<main>
+  <section class="panel" id="tareasP">
+    <h2>Mis tareas <span class="note" id="tCount"></span></h2>
+    <div id="tareas"></div>
+  </section>
+  <section class="panel">
+    <div class="lbl">¿Qué vas a aplicar?</div>
+    <div class="seg big" id="tipo">
+      <button data-v="liq" aria-pressed="true">Líquido</button>
+      <button data-v="sol" aria-pressed="false">Sólido</button>
+    </div>
+    <div id="solBox" hidden>
+      <div class="lbl">Tipo de sólido</div>
+      <div class="seg wrap" id="solido">
+        <button data-v="Fertilizante granulado" aria-pressed="true">Fertilizante</button>
+        <button data-v="Raigrás" aria-pressed="false">Raigrás</button>
+        <button data-v="Avena" aria-pressed="false">Avena</button>
+        <button data-v="Sudan grass / Sorgo" aria-pressed="false">Sudan grass / Sorgo</button>
+        <button data-v="Colza" aria-pressed="false">Colza</button>
+        <button data-v="Praderas" aria-pressed="false">Praderas</button>
+        <button data-v="Semillas finas" aria-pressed="false">Otra semilla</button>
+        <button data-v="Lampo / cebo" aria-pressed="false">Lampo / cebo</button>
+        <button data-v="Otro sólido" aria-pressed="false">Otro</button>
+      </div>
+    </div>
+    <div class="lbl">Modelo de dron</div>
+    <div class="seg" id="modelo">
+      <button data-v="T50" aria-pressed="true">Agras T50</button>
+      <button data-v="T55" aria-pressed="false">Agras T55</button>
+      <button data-v="T70P" aria-pressed="false">Agras T70P</button>
+      <button data-v="T100" aria-pressed="false">Agras T100</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 id="tit">Configuración</h2>
+    <div class="ficha">
+      <div class="fig"><svg id="pic" viewBox="0 0 400 300" role="img" aria-label="Dron con ancho y altura de trabajo"></svg></div>
+      <div>
+        <div class="vals" id="vals"></div>
+      </div>
+    </div>
+    <ul class="extra" id="extra"></ul>
+    <div class="estado" id="solTip"></div>
+  </section>
+
+  <section class="panel" id="sinfinP" hidden>
+    <h2 id="sfTit">¿Qué tornillo sinfín uso?</h2>
+    <label class="in">¿Cuántos kg/ha vas a tirar?<input type="text" id="kgS" inputmode="decimal" placeholder="ej. 100"></label>
+    <div class="estado" id="sfMsg"></div>
+    <div class="sf" id="sf"></div>
+    <p class="note" id="sfNote">Dosis que puede tirar cada sinfín. Hacé siempre la calibración estática antes de volar.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Viento máximo según producto</h2>
+    <div class="vals" id="wind"></div>
+    <p class="note">Siempre con viento transversal. No operar con viento de frente ni de cola: afecta la estabilidad y la calidad de aplicación.</p>
+  </section>
+
+  <section class="panel">
+    <h2 id="calcT">Calculadora de caldo</h2>
+    <div class="grid3">
+      <label class="in" style="grid-column:1/-1">Chacra / lote<input type="text" id="chacra" placeholder="ej. Lote 4 – Soja"></label>
+      <div id="modoBox" style="grid-column:1/-1"><div class="lbl" style="margin-top:0">Calcular a partir de</div><div class="seg" id="modo"><button data-v="agua" aria-pressed="true">Litros de agua</button><button data-v="ha" aria-pressed="false">Hectáreas</button></div><div class="lbl">Tanque de premezcla (capacidad máxima)</div><div class="seg pm" id="premix"><button data-v="0" aria-pressed="false">Sin límite</button><button data-v="300" aria-pressed="false">300 L</button><button data-v="400" aria-pressed="false">400 L</button><button data-v="500" aria-pressed="false">500 L</button><button data-v="600" aria-pressed="false">600 L</button><button data-v="700" aria-pressed="false">700 L</button><button data-v="800" aria-pressed="false">800 L</button><button data-v="900" aria-pressed="false">900 L</button><button data-v="1000" aria-pressed="false">1000 L</button><button data-v="1100" aria-pressed="false">1100 L</button><button data-v="1200" aria-pressed="false">1200 L</button><button data-v="1300" aria-pressed="false">1300 L</button><button data-v="1400" aria-pressed="false">1400 L</button><button data-v="1500" aria-pressed="false">1500 L</button></div></div>
+      <label class="in" id="aguaL">Litros de agua<input type="text" id="aguaIn" inputmode="decimal" min="0" placeholder="ej. 600"></label>
+      <label class="in" id="haL">Hectáreas<input type="text" id="ha" inputmode="decimal" min="0" placeholder="ej. 50"></label>
+      <label class="in"><span id="dosisL">Volumen (L/ha)</span><input type="text" id="dosis" inputmode="decimal" min="0"></label>
+    </div>
+    <div class="vals" id="res" style="margin-top:14px"></div>
+    <p class="note" id="totNote"></p>
+    <div id="prodBox">
+      <h3 style="font-size:17px;margin:18px 0 8px">Productos de la mezcla</h3>
+      <div id="prods"></div>
+      <button class="btn" id="addP">+ Agregar producto</button>
+      <div class="scroll" style="margin-top:14px"><table class="ref stack" id="mix"></table></div>
+      <p class="note" id="agua"></p>
+      <div id="batches"></div>
+    </div>
+    <label class="in" style="margin-top:14px">Observaciones (opcional)<input type="text" id="obs" placeholder="ej. viento 8 km/h, cultivo en V4"></label>
+    <button class="btn save" id="saveT">Guardar tarea</button> <button class="btn" id="copy">Copiar resumen</button> <span class="note" id="copyOk"></span>
+  </section>
+
+  <section class="panel">
+    <h2>Rangos de referencia</h2>
+    <table class="ref"><tbody id="ref"></tbody></table>
+  </section>
+
+  <section class="panel ck">
+    <h2>Checklist de salida a campo</h2>
+    <div class="bar"><i id="prog" style="width:0"></i></div>
+    <div class="note" id="progT" style="margin-top:0"></div>
+    <div id="ck"></div>
+    <button class="btn" id="reset">Desmarcar todo</button>
+  </section>
+
+  <section class="panel" id="consejosP">
+    <h2>Consejos de pilotos</h2>
+    <p class="note" style="margin-top:0">Compartí lo que te sirvió en el campo para ayudar a otros. Lo ven todos los usuarios con tu nombre.</p>
+    <form class="kform" id="kForm" novalidate>
+      <label class="in" for="kTema" style="margin-top:12px">Tema</label>
+      <select id="kTema">
+        <option>General</option><option>Líquidos</option><option>Sólidos</option>
+        <option>Mantenimiento</option><option>Clima</option><option>Otro</option>
+      </select>
+      <label class="in" for="kTxt" style="margin-top:12px">Tu consejo</label>
+      <textarea id="kTxt" maxlength="1000" placeholder="Ej.: con raigrás liviano bajé a 6 m de ancho y quedó parejo."></textarea>
+      <div class="kfila">
+        <button class="btn save" type="submit" id="kBtn">Publicar</button>
+        <span class="note" id="kCnt">0 / 1000</span>
+      </div>
+      <div class="note" id="kMsg" role="status"></div>
+    </form>
+    <div class="kfiltro" id="kFiltro">
+      <button type="button" data-t="" aria-pressed="true">Todos</button>
+      <button type="button" data-t="General" aria-pressed="false">General</button>
+      <button type="button" data-t="Líquidos" aria-pressed="false">Líquidos</button>
+      <button type="button" data-t="Sólidos" aria-pressed="false">Sólidos</button>
+      <button type="button" data-t="Mantenimiento" aria-pressed="false">Mantenimiento</button>
+      <button type="button" data-t="Clima" aria-pressed="false">Clima</button>
+      <button type="button" data-t="Otro" aria-pressed="false">Otro</button>
+    </div>
+    <div class="klista" id="kLista"></div>
+    <button class="btn" type="button" id="kMas" hidden>Ver más</button>
+    <p class="note">Son experiencias de usuarios: verificá siempre con la etiqueta del producto y las condiciones del día.</p>
+  </section>
+</main>
+<div class="inst" id="inst" hidden role="dialog" aria-label="Instalar la app">
+  <img src="icons/icon-192.png" alt="">
+  <div><b>Instalá Takeoff</b><span id="instTxt">Tenela en la pantalla de inicio y usala sin internet.</span></div>
+  <button class="btn save" type="button" id="instBtn">Instalar</button>
+  <button class="x" type="button" id="instX" aria-label="Cerrar">×</button>
+</div>
+<footer><b>Takeoff</b> (beta gratuita) · Creado por Marcos Díaz · Dragur Florida<br>WhatsApp <a href="https://wa.me/59891663934">091 663 934</a> · Instagram <a href="https://instagram.com/marcoss_175">@marcoss_175</a><br>Ajustar siempre según producto, dosis y condiciones del día.<br><small>Esta app guarda tu nombre, tu email y las fechas de uso para saber cuánto se usa.</small></footer>
+
+<dialog id="uDlg" aria-labelledby="uTit">
+  <form id="uForm" novalidate>
+    <div class="utabs" id="uTabs">
+      <button type="button" data-m="crear" aria-pressed="true">Crear cuenta</button>
+      <button type="button" data-m="entrar" aria-pressed="false">Ingresar</button>
+    </div>
+    <h2 id="uTit">Creá tu cuenta</h2>
+    <p id="uTxt">Se hace una sola vez. Después entrás con tu email desde cualquier celular.</p>
+    <div id="fNombre">
+      <label class="in" for="uIn">Tu nombre</label>
+      <input type="text" id="uIn" maxlength="60" autocomplete="name" placeholder="Ej.: Juan Pérez">
+    </div>
+    <div id="fEmail">
+      <label class="in" for="uEm">Email</label>
+      <input type="email" id="uEm" maxlength="254" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" placeholder="tucorreo@gmail.com">
+    </div>
+    <div id="fPw">
+      <label class="in" for="uPw" id="uPwL">Contraseña (mínimo 6 caracteres)</label>
+      <div class="pwrow">
+        <input type="password" id="uPw" maxlength="72" autocomplete="new-password">
+        <button type="button" id="uVer" aria-pressed="false" aria-label="Mostrar contraseña">Ver</button>
+      </div>
+    </div>
+    <div id="uErr" role="alert" hidden></div>
+    <div id="uOk" role="status" hidden></div>
+    <div class="aviso" id="uAviso"><b>Versión beta gratis:</b> más adelante la app pasará a ser de pago (mensual o anual); te avisaremos antes.<br>🔒 Se guardan tu nombre, tu email y las fechas en que usás la app (primer ingreso y último uso). Solo los ve el administrador de Dragur Florida.</div>
+    <button class="btn save" type="submit" id="uBtn">Crear cuenta</button>
+    <button type="button" class="lnk" id="uOlvide" hidden>¿Olvidaste tu contraseña?</button>
+    <button type="button" class="lnk" id="uVolver" hidden>← Volver a ingresar</button>
+  </form>
+</dialog>
+<dialog id="cDlg" class="udlg" aria-labelledby="cTit">
+  <div class="dbody">
+    <h2 id="cTit">¿Salir de la cuenta?</h2>
+    <p>Se cerrará la sesión de <b id="cNombre"></b> en este celular. Para volver a entrar vas a necesitar tu email y contraseña.</p>
+    <div class="dbtns"><button class="btn" type="button" id="cNo">Cancelar</button><button class="btn save" type="button" id="cSi">Salir</button></div>
+  </div>
+</dialog>
+<script src="config.js"></script>
+<script type="module" src="registro.js"></script>
+<script type="module" src="consejos.js"></script>
+<script>
+// Funciona sin internet: service worker + aviso de "Sin señal" + aviso para instalar.
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
+{
+  const off = document.getElementById("offP");
+  const pintar = () => { off.hidden = navigator.onLine; };
+  addEventListener("online", pintar); addEventListener("offline", pintar); pintar();
+
+  const ban = document.getElementById("inst"), btn = document.getElementById("instBtn");
+  const instalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  let cerrado = false; try { cerrado = localStorage.getItem("dgInst") === "no"; } catch {}
+  let evento = null;
+  const mostrar = () => { if (!instalada && !cerrado) ban.hidden = false; };
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); evento = e; btn.hidden = false; mostrar(); });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) {
+    btn.hidden = true;
+    document.getElementById("instTxt").textContent = "Tocá Compartir ⬆️ y después “Agregar a inicio”. Funciona sin internet.";
+    setTimeout(mostrar, 1500);
+  }
+  btn.addEventListener("click", async () => {
+    if (!evento) return;
+    evento.prompt(); await evento.userChoice.catch(() => {}); evento = null; ban.hidden = true;
+  });
+  document.getElementById("instX").addEventListener("click", () => {
+    ban.hidden = true; try { localStorage.setItem("dgInst", "no"); } catch {}
+  });
+  addEventListener("appinstalled", () => { ban.hidden = true; });
+}
+</script>
+
+<script>
+{
+const M={
+ liq:{T50:{ancho:"8 m",alt:"3,5 m",vel:"30 km/h",vol:"12 L/ha",a:8,h:3.5},
+      T70P:{ancho:"8,5 m",alt:"3,5 m",vel:"40 km/h",vol:"12 L/ha",a:8.5,h:3.5},
+      T100:{ancho:"8,5 m",alt:"3,5 m",vel:"40 km/h",vol:"12 L/ha",a:8.5,h:3.5}},
+ sol:{T50:{ancho:"6 – 10 m",alt:"10 – 12 m",vel:"36 km/h",vol:"desde 1,5 kg/ha",a:10,h:10,min:1.5},
+      T70P:{ancho:"6,5 – 11 m",alt:"10 – 12 m",vel:"49 km/h",vol:"desde 2,5 kg/ha",a:11,h:10,min:2.5},
+      T100:{ancho:"6,5 – 11 m",alt:"10 – 12 m",vel:"49 km/h",vol:"desde 2,5 kg/ha",a:11,h:10,min:2.5}}
+};
+const REF={
+ liq:[["Ancho operativo","7,5 a 9,5 m · inicial 8 m"],["Altura de trabajo","3 a 4 m · óptimo 3,5 m"],["Velocidad","30 a 49 km/h · inicial 30 km/h"],["Tamaño de gota","Media · 300 – 400 micrones"],["Viento máximo","Herbicidas 9 – 10 km/h · fungicidas e insecticidas 15 – 18 km/h · siempre transversal"],["Temperatura / humedad","menos de 28 °C · más de 50 % HR"],["Volumen","9 – 20 L/ha · referencia 12 L/ha"],["Boquillas","Originales DJI"]],
+ sol:[["Altura de trabajo","10 – 12 m todos los sólidos (semillas 10 m) · después se juega con el ancho y las rpm del disco"],["Ancho operativo","Fertilizante 9 – 12 m · Raigrás 6 – 7 m · Avena 7 – 9 m · Sudan grass / Sorgo 7 – 8,5 m · Colza 7 – 9 m · Praderas 6,5 – 8 m"],["Semillas livianas / pesadas","Livianas: poco ancho, 6 – 7 m · pesadas: 8 m o más"],["Velocidad","36 – 49 km/h"],["Disco esparcidor","800 – 1000 rpm · urea y fertilizante a 800 rpm para no dañar las hélices"],["Tornillo sinfín","Pequeño 3 – 22,5 kg/ha · Mediano 22,5 – 120 · Grande 75 – 270 · Extra grande 75 – 750"],["Salida del tanque","Pequeña, media o grande según kg a aplicar y volumen del producto"],["Viento máximo","16 km/h, transversal"],["Ambiente","Evitar altas temperaturas y apelmazamiento del producto"]]
+};
+const CK={
+ "Documentación y planificación":["Trabajo / lote confirmado","Mapa cargado en control remoto","Autorizaciones necesarias","Pronóstico climático revisado","Dosis y producto definidos"],
+ "Equipo principal":["Dron agrícola","Control remoto","Valija / maletín del control remoto","Antenas en buen estado"],
+ "Batería y energía":["Baterías de vuelo (cantidad suficiente)","Baterías del control remoto","Cargador de baterías","Generador con combustible","Cables y extensiones"],
+ "liq|Aplicación de líquidos":["Tanque de líquidos","Boquillas correctas","Filtros limpios","Producto químico","Agua para mezcla","Elementos para dosificación"],
+ "sol|Aplicación de sólidos":["Tolva de sólidos","Dosificador instalado","Tornillo sinfín correcto para la dosis","Disco esparcidor revisado (rpm)","Producto sólido (fertilizante / semilla / pellet)","Herramientas para limpieza"],
+ "Seguridad y EPP":["Guantes","Lentes de protección","Máscara / respirador","Ropa de trabajo adecuada","Botas"],
+ "Herramientas y extras":["Kit de herramientas básicas","Paños / trapos de limpieza","Agua limpia"],
+ "Verificación final":["Equipo asegurado para transporte","Cliente avisado de llegada"]
+};
+M.liq.T55={...M.liq.T70P};M.sol.T55={...M.sol.T70P};
+const S={tipo:"liq",modelo:"T50",solido:"Fertilizante granulado",modo:"agua",premix:"0"};
+const SOLP={
+ "Fertilizante granulado":{ancho:"9 – 12 m",a:12,alt:"10 – 12 m"},
+ "Raigrás":{ancho:"6 – 7 m",a:7,alt:"10 m",tip:"Raigrás: siembra segura a 6 m · hasta 7 m de máximo solo con poco viento"},
+ "Avena":{ancho:"7 – 9 m",a:9,alt:"10 m",tip:"Avena: segura a 7 m · hasta 9 m si hay buen tiempo y la avena es pesada · avena liviana: usar poco ancho"},
+ "Sudan grass / Sorgo":{ancho:"7 – 8,5 m",a:8.5,alt:"10 m",tip:"Sudan grass y sorgo: seguro a 7 m · hasta 8,5 m con poco viento"},
+ "Colza":{ancho:"7 – 9 m",a:9,alt:"10 m",tip:"Colza: segura a 7 m · 8,5 a 9 m con poco viento"},
+ "Praderas":{ancho:"6,5 – 8 m",a:8,alt:"10 m",tip:"Praderas: de 6,5 a 8 m dependiendo la semilla"},
+ "Semillas finas":{ancho:"6 – 8 m",a:8,alt:"10 m",tip:"Semilla liviana: 6 – 7 m · semilla pesada: 8 m o más"}
+};
+const SOLS=["Fertilizante granulado","Raigrás","Avena","Sudan grass / Sorgo","Colza","Praderas","Semillas finas","Lampo / cebo","Otro sólido"];
+const SF=[["Pequeño","img/sinfin-pequeno.jpg",3,22.5],["Mediano","img/sinfin-mediano.jpg",22.5,120],["Grande","img/sinfin-grande.jpg",75,270],["Extra grande","img/sinfin-extragrande.jpg",75,750]];
+// El T50 no lleva sinfín: lleva disco dosificador, uno para semilla fina / pocos kg y otro para más kg.
+const DSC=[["semilla fina","img/disco-fino.jpg",2,20],["para más kg","img/disco-grueso.jpg",20,100]];
+const DOS=()=>S.modelo==="T50"
+  ?{l:DSC,pieza:"disco",tit:"¿Qué disco uso? (T50)",nota:"El T50 no lleva sinfín: lleva disco. El de semilla fina tiene los agujeros más chicos. Hacé siempre la calibración estática antes de volar.",cls:" disco"}
+  :{l:SF,pieza:"sinfín",tit:"¿Qué tornillo sinfín uso?",nota:"Dosis que puede tirar cada sinfín. Hacé siempre la calibración estática antes de volar.",cls:""};
+const RPM=s=>s==="Fertilizante granulado"?"800 rpm":"800 – 1000 rpm";
+const params=()=>{const liq=S.tipo==="liq",p={...M[S.tipo][S.modelo]},sp=!liq&&SOLP[S.solido];if(sp){p.ancho=sp.ancho;p.a=sp.a;p.alt=sp.alt}return [p,sp]};
+let done={};
+try{Object.assign(S,JSON.parse(localStorage.getItem("dgS")||"{}"));done=JSON.parse(localStorage.getItem("dgC")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("dgS",JSON.stringify(S));localStorage.setItem("dgC",JSON.stringify(done))}catch(e){}};
+const num=v=>{let t=String(v??"").trim().replace(/\s/g,"");if(!t)return NaN;
+  if(t.includes(","))t=t.replace(/\./g,"").replace(",",".");
+  else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(t))t=t.replace(/\./g,"");
+  return /^-?\d*\.?\d+$/.test(t)?Number(t):NaN};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+
+function seg(id,key){
+  const el=$(id);
+  el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S[key]=b.dataset.v;if(key==="tipo")$("dosis").value="";render()});
+}
+seg("tipo","tipo");seg("modo","modo");seg("premix","premix");seg("modelo","modelo");seg("solido","solido");
+
+function pic(p,liq){
+  const w=Math.min(320,p.a*26),x0=200-w/2,x1=200+w/2,top=70,ground=250;
+  let parts="";
+  for(let i=0;i<22;i++){
+    const x=x0+((i*37)%100)/100*w, y=110+((i*53)%100)/100*(ground-125), d=(i%7)*0.2;
+    parts+=liq?`<path class="drop" style="animation-delay:${d}s" d="M${x} ${y-5}q4 6 0 9q-4-3 0-9z" fill="#3a9be0"/>`
+              :`<rect class="drop" style="animation-delay:${d}s" x="${x-2.5}" y="${y-2.5}" width="5" height="5" rx="1" fill="#b07a3a" transform="rotate(${i*20} ${x} ${y})"/>`;
+  }
+  $("pic").innerHTML=`
+  <rect x="0" y="${ground}" width="400" height="50" fill="#5a8f3c"/>
+  <g fill="#3f7a2a">${[...Array(16)].map((_,i)=>`<path d="M${i*26+8} ${ground} q3 -14 6 0 q3 -10 6 0z"/>`).join("")}</g>
+  <path d="M188 ${top+18} L${x0} ${ground} L${x1} ${ground} L212 ${top+18}z" fill="${liq?"#3a9be0":"#b07a3a"}" opacity=".15"/>
+  ${parts}
+  <g transform="translate(200 ${top})">
+    <rect x="-70" y="-4" width="140" height="6" rx="3" fill="#222"/>
+    <ellipse cx="-70" cy="-8" rx="26" ry="4" fill="#555" opacity=".7"/><ellipse cx="70" cy="-8" rx="26" ry="4" fill="#555" opacity=".7"/>
+    <rect x="-22" y="-14" width="44" height="30" rx="8" fill="#1b1b1b"/>
+    <rect x="-14" y="2" width="28" height="18" rx="4" fill="${liq?"#d9eefc":"#e9d6bb"}" stroke="#111"/>
+    <rect x="-18" y="-10" width="36" height="5" rx="2" fill="#3cb43c"/>
+  </g>
+  <g stroke="currentColor" fill="none" stroke-width="1.5" style="color:#1d2b1d">
+    <path d="M${x0} ${ground+14}H${x1}M${x0} ${ground+8}v12M${x1} ${ground+8}v12"/>
+    <path d="M${x1+22} ${top+18}V${ground}M${x1+16} ${top+18}h12M${x1+16} ${ground}h12"/>
+  </g>
+  <text x="200" y="${ground+34}" text-anchor="middle" font-weight="800" font-size="16" fill="#fff">Ancho ${esc(p.ancho)}</text>
+  <text x="${Math.min(x1+30,330)}" y="${(top+ground)/2}" font-weight="800" font-size="15" fill="#1d2b1d">Altura</text>
+  <text x="${Math.min(x1+30,330)}" y="${(top+ground)/2+18}" font-weight="800" font-size="15" fill="#1d2b1d">${esc(p.alt)}</text>`;
+}
+
+function render(){
+  for(const [id,k] of [["premix","premix"],["modo","modo"],["tipo","tipo"],["modelo","modelo"],["solido","solido"]])
+    $(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S[k]));
+  if(!SOLS.includes(S.solido))S.solido=SOLS[0];
+  const liq=S.tipo==="liq",[p,sp]=params();
+  $("solBox").hidden=liq;$("sinfinP").hidden=liq;
+  $("tit").textContent=`Agras ${S.modelo} · ${liq?"Líquido":S.solido}`;
+  $("vals").innerHTML=`
+   <div class="v main"><span>${liq?"Volumen de aplicación":"Dosis"}</span><b>${p.vol}</b></div>
+   <div class="v"><span>Ancho</span><b>${p.ancho}</b></div>
+   <div class="v"><span>Altura</span><b>${p.alt}</b></div>
+   <div class="v"><span>Velocidad</span><b>${p.vel}</b></div>
+   <div class="v"><span>${liq?"Gota":"Disco esparcidor"}</span><b>${liq?"Media":RPM(S.solido)}</b></div>`;
+  $("extra").innerHTML=(liq
+   ?["Gota media: 300 – 400 micrones","Boquillas originales DJI","Viento: herbicidas hasta 9 – 10 km/h, fungicidas e insecticidas hasta 15 – 18 km/h","Ideal menos de 28 °C y más de 50 % de humedad"]
+   :[...(sp&&sp.tip?[sp.tip]:[]),"Disco esparcidor entre 800 y 1000 rpm · con urea y fertilizante bajar a 800 rpm para no dañar las hélices",S.modelo==="T50"?"El T50 no lleva sinfín: elegí el disco según los kg/ha (sección de abajo)":"Elegí el tornillo sinfín según los kg/ha (sección de abajo)","Salida del tanque (pequeña, media o grande) según kg a aplicar y volumen del producto","Hacer calibración estática y verificar flujo uniforme antes de volar","Viento hasta 16 km/h, transversal · evitar calor y producto apelmazado"]
+  ).map(t=>`<li>${esc(t)}</li>`).join("");
+  pic(p,liq);
+  $("solTip").innerHTML=liq?"":`<div class="med">Todos los sólidos se tiran a 10 – 12 m de altura: después se juega con el ancho operativo y las rpm del disco.</div><div class="ok">Semillas finas y livianas: poco ancho, 6 – 7 m. Semillas pesadas: 8 m o más.</div>`;
+  $("ref").innerHTML=REF[S.tipo].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("");
+  $("dosisL").textContent=liq?"Volumen (L/ha)":"Dosis (kg/ha)";
+  $("dosis").placeholder=liq?"12":"ej. "+(p.min*40);
+  const am=liq&&S.modo==="agua";
+  $("prodBox").style.display=$("modoBox").style.display=liq?"":"none";
+  $("aguaL").style.display=am?"":"none";$("haL").style.display=am?"none":"";
+  $("calcT").textContent=liq?"Calculadora de caldo":"Calculadora de producto";
+  cond();calc();sinfin();checklist();save();
+}
+
+function sinfin(){
+  if(S.tipo!=="sol")return;
+  let k=num($("kgS").value);if(isNaN(k))k=num($("dosis").value);
+  const D=DOS(),L=D.l,P=D.pieza,cap=s=>P==="disco"?"Disco "+s:s;
+  const has=!isNaN(k)&&k>0,fit=has?L.filter(s=>k>=s[2]&&k<=s[3]).map(s=>s[0]):[];
+  const fm=x=>x.toLocaleString("es-UY",{maximumFractionDigits:1});
+  $("sfTit").textContent=D.tit;$("sfNote").textContent=D.nota;
+  $("sf").className="sf"+D.cls;
+  $("sf").innerHTML=L.map(s=>`<div class="sfc ${has?(fit.includes(s[0])?"si":"no"):""}"><img src="${s[1]}" alt="${P==="disco"?"Disco "+s[0]:"Tornillo sinfín "+s[0]}" loading="lazy"><div><b>${cap(s[0])}</b><span>${fm(s[2])} a ${fm(s[3])} kg/ha</span></div></div>`).join("");
+  const lo=L[0],hi=L[L.length-1];
+  $("sfMsg").innerHTML=!has?`<div class="med">Poné los kg/ha y te marco qué ${P} usar.</div>`
+    :fit.length?`<div class="ok">Para ${fm(k)} kg/ha usá el ${P} ${fit.join(P==="disco"?" o el disco ":" o el ")}.</div>`
+    :`<div class="mal">${k<lo[2]?`Menos de ${fm(lo[2])} kg/ha: por debajo del ${P} ${lo[0]}.`:`Más de ${fm(hi[3])} kg/ha: por encima del ${P} ${hi[0]}.`}</div>`;
+}
+
+function cond(){
+  $("wind").innerHTML=S.tipo==="liq"
+   ?`<div class="v"><span>Herbicidas</span><b>9 – 10 km/h</b></div><div class="v"><span>Fungicidas e insecticidas</span><b>15 – 18 km/h</b></div>`
+   :`<div class="v main"><span>Sólidos</span><b>hasta 16 km/h</b></div>`;
+}
+
+let prods=[];try{prods=JSON.parse(localStorage.getItem("dgP")||"[]")}catch(e){}
+if(!prods.length)prods=[{n:"",d:"",u:"L/ha"}];
+const saveP=()=>{try{localStorage.setItem("dgP",JSON.stringify(prods))}catch(e){}};
+const f=(x,dec=1)=>x.toLocaleString("es-UY",{maximumFractionDigits:dec});
+const UN=[["L/ha","L/ha"],["cc/ha","cc/ha"],["kg/ha","kg/ha"],["g/ha","g/ha"],["L/agua","L por agua"],["cc/agua","cc por agua"],["kg/agua","kg por agua"],["g/agua","g por agua"]];
+const unitOf=q=>q.u.split("/")[0],perAgua=q=>q.u.endsWith("/agua"),baseOf=q=>num(q.b)>0?num(q.b):100;
+const doseTxt=q=>perAgua(q)?`${f(num(q.d),2)} ${unitOf(q)} cada ${f(baseOf(q))} L de agua`:`${f(num(q.d),2)} ${q.u}`;
+function drawProds(){
+  $("prods").innerHTML=prods.map((q,i)=>`<div class="prow">
+   <label class="in pn">Producto<input type="text" data-i="${i}" data-k="n" value="${esc(q.n)}" placeholder="ej. Glifosato"></label>
+   <label class="in">Dosis<input type="text" inputmode="decimal" min="0" data-i="${i}" data-k="d" value="${esc(q.d)}"></label>
+   <label class="in">Unidad<select data-i="${i}" data-k="u">${UN.map(u=>`<option value="${u[0]}" ${u[0]===q.u?"selected":""}>${u[1]}</option>`).join("")}</select></label>
+   <button data-del="${i}" aria-label="Quitar producto">×</button>
+   ${perAgua(q)?`<label class="in pb">Cada cuántos litros de agua<input type="text" inputmode="decimal" min="1" data-i="${i}" data-k="b" value="${esc(q.b||"")}" placeholder="100"></label>`:""}</div>`).join("");
+}
+let resumen="",last=null;
+function calc(){
+  const liq=S.tipo==="liq",[p]=params(),chacra=$("chacra").value.trim();
+  let ha=num($("ha").value),d=num($("dosis").value);if(isNaN(d)&&liq)d=12;
+  $("mix").innerHTML="";$("agua").textContent="";$("batches").innerHTML="";resumen="";last=null;
+  if(!liq){
+    if(isNaN(ha)||isNaN(d)||d<=0){$("res").innerHTML="";$("totNote").textContent="Ingresá hectáreas y dosis objetivo.";return}
+    const tot=ha*d;
+    $("res").innerHTML=`<div class="v main"><span>Total a llevar</span><b>${f(tot)} kg</b></div>`;
+    let n=`${f(ha)} ha × ${f(d)} kg/ha.`;if(d<p.min)n+=` Ojo: el ${S.modelo} trabaja desde ${f(p.min)} kg/ha.`;
+    $("totNote").textContent=n;
+    last={tipo:"sol",solido:S.solido,chacra,modelo:S.modelo,ha,d,tot,ancho:p.ancho,alt:p.alt,vel:p.vel,prods:[]};
+    const D=DOS(),sfit=D.l.filter(s=>d>=s[2]&&d<=s[3]).map(s=>s[0]);
+    resumen=`DRAGUR FLORIDA – ${chacra||"Aplicación"}\n${S.solido} · Agras ${S.modelo}\n${f(ha)} ha × ${f(d)} kg/ha = ${f(tot)} kg\nAncho ${p.ancho} · Altura ${p.alt} · Velocidad ${p.vel}\nDisco esparcidor ${RPM(S.solido)}`+(sfit.length?(D.pieza==="disco"?`\nDisco dosificador: ${sfit.join(" o ")}`:`\nSinfín: ${sfit.join(" o ")}`):"");
+    return;
+  }
+  const ok=prods.filter(q=>num(q.d)>0);
+  const toL=q=>unitOf(q)==="L"?num(q.d):unitOf(q)==="cc"?num(q.d)/1000:0;
+  const liqHa=ok.filter(q=>!perAgua(q)).reduce((a,q)=>a+toL(q),0);
+  const kW=ok.filter(perAgua).reduce((a,q)=>a+toL(q)/baseOf(q),0);
+  const aguaIn=num($("aguaIn").value),am=S.modo==="agua";
+  if(isNaN(d)||d<=0||(am?isNaN(aguaIn)||aguaIn<=0:isNaN(ha)||ha<=0)){$("res").innerHTML="";$("totNote").textContent=am?"Ingresá los litros de agua (si no ponés volumen, usa 12 L/ha).":"Ingresá las hectáreas (si no ponés volumen, usa 12 L/ha).";return}
+  if(liqHa>=d){$("res").innerHTML="";$("totNote").textContent="Los productos líquidos suman más que el volumen por hectárea: revisá las dosis.";return}
+  let agua;
+  if(am){agua=aguaIn;ha=agua*(1+kW)/(d-liqHa)}else agua=ha*(d-liqHa)/(1+kW);
+  const tot=ha*d,prodL=tot-agua;
+  $("res").innerHTML=`<div class="v main"><span>Caldo total</span><b>${f(tot)} L</b></div>
+   <div class="v"><span>Agua</span><b>${f(agua)} L</b></div>
+   <div class="v"><span>Hectáreas que cubre</span><b>${f(ha,2)} ha</b></div>`;
+  $("totNote").textContent=`A ${f(d)} L/ha.`+(prodL>0.005?` Caldo = ${f(agua)} L de agua + ${f(prodL,2)} L de productos líquidos.`:"")+(d<9||d>20?" Ojo: fuera del rango general 9 – 20 L/ha.":"");
+  let rows="",txt="",pl=[],items=[];
+  for(const q of ok){
+    const dd=num(q.d),u=unitOf(q),pc=perAgua(q)?dd*agua/baseOf(q):dd*ha;
+    const show=x=>(u==="cc"&&x>=1000?f(x/1000,2)+" L":u==="g"&&x>=1000?f(x/1000,2)+" kg":f(x,2)+" "+u);
+    rows+=`<tr><td data-l="Producto"><b>${esc(q.n||"Producto")}</b></td><td class="n" data-l="Dosis">${doseTxt(q)}</td><td class="n" data-l="Cantidad a echar">${show(pc)}</td></tr>`;
+    txt+=`\n• ${q.n||"Producto"} (${doseTxt(q)}): ${show(pc)}`;
+    pl.push({n:q.n||"Producto",dose:doseTxt(q),cant:show(pc)});items.push({n:q.n||"Producto",pc,show});
+  }
+  if(ok.length){
+    $("mix").innerHTML=`<thead><tr><th>Producto</th><th class="n">Dosis</th><th class="n">Cantidad a echar</th></tr></thead><tbody>${rows}</tbody>`;
+    $("agua").textContent="Los productos en kg o g no se descuentan del agua.";
+  }
+  const cap=+S.premix||0;let mezT="";
+  if(cap){
+    if(tot<=cap+0.05){$("batches").innerHTML=`<div class="estado"><div class="ok">✓ Entra en una sola mezcla de tu tanque de ${f(cap)} L (sobran ${f(cap-tot)} L).</div></div>`;mezT=`Tanque ${f(cap)} L: 1 sola mezcla`}
+    else{
+      const full=Math.floor(tot/cap+1e-9),rest=tot-full*cap,tiene=rest>0.5;
+      const card=(L,tit)=>{const k=L/tot;return `<div class="v"><span>${tit}</span><b>${f(L)} L</b><ul class="extra" style="margin-top:8px"><li>Agua: ${f(agua*k)} L</li>${items.map(it=>`<li>${esc(it.n)}: ${it.show(it.pc*k)}</li>`).join("")}</ul></div>`};
+      const lin=(L)=>{const k=L/tot;return `agua ${f(agua*k)} L`+items.map(it=>`, ${it.n} ${it.show(it.pc*k)}`).join("")};
+      $("batches").innerHTML=`<div class="estado"><div class="med">El caldo no entra en tu tanque de ${f(cap)} L: hacelo en ${full+(tiene?1:0)} mezclas.</div></div>
+       <div class="vals" style="margin-top:10px">${card(cap,full===1?"1 mezcla llena":`${full} mezclas llenas, cada una de`)}${tiene?card(rest,"Última mezcla"):""}</div>`;
+      mezT=`Tanque ${f(cap)} L: ${full+(tiene?1:0)} mezclas\n• ${full} × ${f(cap)} L: ${lin(cap)}`+(tiene?`\n• 1 × ${f(rest)} L: ${lin(rest)}`:"");
+    }
+  }
+  last={tipo:"liq",chacra,modelo:S.modelo,ha,d,agua,tot,mez:mezT,ancho:p.ancho,alt:p.alt,vel:p.vel,prods:pl};
+  resumen=`DRAGUR FLORIDA – ${chacra||"Aplicación"}\nLíquido · Agras ${S.modelo} · ${f(d)} L/ha\nAgua: ${f(agua)} L · Caldo total: ${f(tot)} L · Cubre ${f(ha,2)} ha\nAncho ${p.ancho} · Altura ${p.alt} · Velocidad ${p.vel}`+(ok.length?`\nProductos:${txt}`:"")+(mezT?`\n${mezT}`:"");
+}
+$("prods").addEventListener("input",e=>{const t=e.target,i=t.dataset.i;if(i==null)return;prods[i][t.dataset.k]=t.value;saveP();if(t.dataset.k==="u")drawProds();calc()});
+$("prods").addEventListener("click",e=>{const i=e.target.dataset.del;if(i==null)return;prods.splice(i,1);if(!prods.length)prods.push({n:"",d:"",u:"L/ha"});saveP();drawProds();calc()});
+$("addP").addEventListener("click",()=>{prods.push({n:"",d:"",u:"L/ha"});saveP();drawProds();calc()});
+$("copy").addEventListener("click",async()=>{if(!resumen){$("copyOk").textContent="Completá la calculadora primero";return}try{await navigator.clipboard.writeText(resumen);$("copyOk").textContent="Copiado ✓"}catch(e){$("copyOk").textContent="No se pudo copiar"}});
+let tareas=[];try{tareas=JSON.parse(localStorage.getItem("dgT")||"[]")}catch(e){}
+const saveT=()=>{try{localStorage.setItem("dgT",JSON.stringify(tareas))}catch(e){}};
+const fecha=iso=>new Date(iso).toLocaleString("es-UY",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
+function txtT(t){
+  let r=`DRAGUR FLORIDA – Tarea ${fecha(t.fecha)}\n${t.chacra||"Sin nombre"} · ${t.tipo==="liq"?"Líquido":t.solido} · Agras ${t.modelo}\n`;
+  r+=t.tipo==="liq"?`${f(t.ha,2)} ha · ${f(t.d)} L/ha · Agua ${f(t.agua)} L · Caldo ${f(t.tot)} L`:`${f(t.ha,2)} ha · ${f(t.d)} kg/ha · Total ${f(t.tot)} kg`;
+  r+=`\nAncho ${t.ancho} · Altura ${t.alt} · Velocidad ${t.vel}`;
+  if(t.prods.length)r+="\nProductos:"+t.prods.map(q=>`\n• ${q.n} (${q.dose}): ${q.cant}`).join("");
+  if(t.mez)r+=`\n${t.mez}`;
+  if(t.obs)r+=`\nObs: ${t.obs}`;
+  return r;
+}
+function drawT(){
+  $("tCount").textContent=tareas.length?`(${tareas.length})`:"";
+  if(!tareas.length){$("tareas").innerHTML=`<p class="note" style="margin:0">Todavía no guardaste tareas. Armá el cálculo más abajo y tocá «Guardar tarea».</p>`;return}
+  $("tareas").innerHTML=tareas.map((t,i)=>{
+    const liq=t.tipo==="liq";
+    const datos=[["Fecha",fecha(t.fecha)],["Dron","Agras "+t.modelo],["Aplicación",liq?"Líquido":t.solido],["Hectáreas",f(t.ha,2)+" ha"],
+      liq?["Volumen",f(t.d)+" L/ha"]:["Dosis",f(t.d)+" kg/ha"],...(liq?[["Agua",f(t.agua)+" L"],["Caldo total",f(t.tot)+" L"]]:[["Total",f(t.tot)+" kg"]]),
+      ["Ancho",t.ancho],["Altura",t.alt],["Velocidad",t.vel],...(t.mez?[["Premezcla",t.mez]]:[]),...(t.obs?[["Observaciones",t.obs]]:[])];
+    return `<details class="t"><summary><div><b>${esc(t.chacra||"Sin nombre")}</b><small>${esc(fecha(t.fecha))} · ${esc(f(t.ha,1))} ha · ${liq?"Líquido":esc(t.solido)} · ${esc(t.modelo)}</small></div></summary>
+    <div class="tb"><table class="ref"><tbody>${datos.map(r=>`<tr><th>${r[0]}</th><td style="white-space:pre-line">${esc(r[1])}</td></tr>`).join("")}</tbody></table>
+    ${t.prods.length?`<table class="ref stack" style="margin-top:10px"><thead><tr><th>Producto</th><th class="n">Dosis</th><th class="n">Cantidad echada</th></tr></thead><tbody>${t.prods.map(q=>`<tr><td data-l="Producto"><b>${esc(q.n)}</b></td><td class="n" data-l="Dosis">${esc(q.dose)}</td><td class="n" data-l="Cantidad echada">${esc(q.cant)}</td></tr>`).join("")}</tbody></table>`:""}
+    <button class="btn" data-tc="${i}">Copiar</button><button class="btn" data-td="${i}">Borrar</button></div></details>`}).join("");
+}
+$("saveT").addEventListener("click",()=>{
+  if(!last){$("copyOk").textContent="Completá la calculadora primero";return}
+  tareas.unshift({...last,obs:$("obs").value.trim(),fecha:new Date().toISOString()});saveT();drawT();
+  $("obs").value="";$("copyOk").textContent="Tarea guardada ✓ (arriba en Mis tareas)";
+});
+$("tareas").addEventListener("click",async e=>{
+  const c=e.target.dataset.tc,d=e.target.dataset.td;
+  if(c!=null){try{await navigator.clipboard.writeText(txtT(tareas[c]));e.target.textContent="Copiado ✓"}catch(x){e.target.textContent="No se pudo copiar"}}
+  if(d!=null){if(e.target.dataset.sure){tareas.splice(d,1);saveT();drawT()}else{e.target.dataset.sure=1;e.target.textContent="¿Seguro? Tocá de nuevo"}}
+});
+drawT();
+drawProds();
+
+function checklist(){
+  let html="",tot=0,ok=0;
+  for(const [k,items] of Object.entries(CK)){
+    const [t,name]=k.includes("|")?k.split("|"):[null,k];
+    if(t&&t!==S.tipo)continue;
+    html+=`<h3>${name}</h3>`+items.map(it=>S.modelo==="T50"&&it.startsWith("Tornillo sinfín")?"Disco correcto para la dosis (T50)":it).map(it=>{const id=name+"/"+it;tot++;if(done[id])ok++;return`<label><input type="checkbox" data-id="${esc(id)}" ${done[id]?"checked":""}><span>${esc(it)}</span></label>`}).join("");
+  }
+  $("ck").innerHTML=html;$("prog").style.width=(tot?ok/tot*100:0)+"%";
+  $("progT").textContent=ok===tot?"Todo listo para salir ✓":`${ok} de ${tot} verificados`;
+}
+$("ck").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;done[id]=e.target.checked;checklist();save()});
+$("reset").addEventListener("click",()=>{done={};checklist();save()});
+["ha","dosis","aguaIn","chacra"].forEach(i=>$(i).addEventListener("input",calc));
+["kgS","dosis"].forEach(i=>$(i).addEventListener("input",sinfin));
+render();
+}
+</script>
+</body>
+</html>
